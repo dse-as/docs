@@ -56,7 +56,7 @@ Mögliche Themen:
 
 #### 2. Korrespondenz-Kommentar 
 
-Der Korrespondenzkommentar wird sowohl auf der Ebene eines Korrespondenzregisters (z.B. Briefe an Klaus Mann) als auch auf der Ebene vom einzelnen Brief anzeigt.
+Der Korrespondenzkommentar wird sowohl auf der Ebene eines Korrespondenzregisters (z.B. Briefe an Klaus Mann) als auch auf der Ebene vom einzelnen Brief anzeigt. 
 
 #### 3. Reise-Kommentar
 

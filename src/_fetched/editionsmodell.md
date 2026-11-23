@@ -56,7 +56,7 @@ Mögliche Themen:
 
 #### 2. Korrespondenz-Kommentar 
 
-Der Korrespondenzkommentar wird sowohl auf der Ebene eines Korrespondenzregisters (z.B. Briefe an Klaus Mann) als auch auf der Ebene vom einzelnen Brief anzeigt. 
+Der Korrespondenzkommentar wird sowohl auf der Ebene eines Korrespondenzregisters (z.B. Briefe an Klaus Mann) als auch auf der Ebene vom einzelnen Brief anzeigt. Der Korrespondenz-Kommentar ist bewusst kurz gehalten. Angaben, die wenn möglich erläutert werden: Zeitraum, über welchen sich Korrespondenz erstreckt, (sehr) kurze, nach Relevanz für Schwarzenbach gefilterte Angaben zum Briefpartner/zur Briefpartnerin, wo kennengelernt, Art der Beziehung, Haupthemen des Briefwechsels.
 
 #### 3. Reise-Kommentar
 
@@ -138,11 +138,11 @@ Stellenkommentare haben zwei grundlegende Funktionen:
 **Referenzierung von Primär- und Sekundärquellen**
 - Primär- und Sekundärquellen werden konsequent referenziert. 
 - Lange Formen (interne Edenda) werden via Zotero und nicht via interne ID referenziert.
-- Titel von Sekundärliteratur wird in der Regel nicht ausgeschrieben, sondern inline-Quellenangabe: "Nachname und Erscheinungsjahr, S. X-Y)
+- Titel von Sekundärliteratur wird in der Regel nicht ausgeschrieben, sondern inline-Quellenangabe: Nachname und Erscheinungsjahr, S. X-Y)
     - Beispiel für inline-Quellenenangabe: Insbesondere die Zeitschrift fungierte "[s]eit Ende der 1920er-Jahre [...] als 'schneller Brüter' einer Geisteshaltung, welche dem Liberalismus abschwor und mit diesem auch den Marxismus, der als verwandt betrachtet wurde, vernichten wollte" (Tanner 2023, S. 53).
     - Oder: Insbesondere die Zeitschrift fungierte, so Tanner (2023, S. 53), "[s]eit Ende der 1920er-Jahre [...] als 'schneller Brüter' einer Geisteshaltung, welche dem Liberalismus abschwor und mit diesem auch den Marxismus, der als verwandt betrachtet wurde, vernichten wollte".
 - Bei Wiederholung von Quellenangaben ist "(ebd.)" erlaubt und wird ebenfalls referenziert. 
-- Titel von Primärwerken werden nicht in Anführungszeichen (oder kursiv etc.) gesetzt, wenn sie referenziert werden (/ausnahmen, was nicht referenziert werden kann: z.B. ein Reihentitel).
+- Titel von Primärwerken werden nicht in Anführungszeichen (oder kursiv etc.) gesetzt, wenn sie referenziert werden (/ausnahmen, was nicht referenziert werden kann: z.B. ein Reihentitel oder der Titel einer Rezension: Schwarzenbachs Rezension über `Schwarzenbachs Rezension über <rs type="smallform" key="smallform_0011" xml:id="r11">"Abenteuer" von Klaus Mann</rs>…)
 
 **Referenzierung von Briefen**
 - Mindestangabe: Name der Korrespondent:innen und Datumsangabe
@@ -150,7 +150,7 @@ Stellenkommentare haben zwei grundlegende Funktionen:
 - Datumsangabe: "18. August 1931" (Monat immer ausschreiben)
 
 **Seitenzahlen**
-    - S. 14–15 (Leerschlag nach Seite, Halbgeviertstrich, kein 'f.'/'ff.')
+    - S. 14–15 (Leerschlag nach Seite, Halbgeviertstrich, kein 'f.'/'ff.'). Bei mehreren nicht aufeinanderfolgenden Seitenzahlen wird ein Komma verwendet (S. 44, 48)
 
 ## Editionsmodell DSE-AS
 
@@ -161,6 +161,7 @@ Obschon es sich bereits bei den Kleinen Formen um heterogene Genres handelt und 
 ### TEI-Header
 Der TEI-Header wird zwar im folgenden Editionsmodell wo relevant erwähnt, das gesamte, detailliert dokumentierte Modell des TEI-Headers wird jedoch in einem zusätzlichen Dokument beschrieben. 
 [Anmerkung 5.3.2026, ez: Obschon zusammen mit Christian Forney grundsätzliche Aspekte des Headers geklärt wurden, sind diese noch nicht in einem HackMD-Dokument zusammengefasst. Relevante Aspekte zur Versionierung, zur Lizenzierung und zur editorischen Urheberschaft/Verantwortung sind noch nicht festgelegt. Im Folgenden werden editorisch wichtige Entscheidungen hier vorgezogen und sollen dann in das geplante Dokument einfliesen].
+
 
 #### Dokument Titel 
 Betrifft das Header-Element: 
@@ -438,6 +439,9 @@ Sonderzeichen in Tabellen: Unterführungszeichen bzw. 'ditto marks', die eine Wi
 - «Örtlichkeiten», die eine besondere Bedeutung für Schwarzenbach hatten (Häuser, Farmen, Missionen etc.) \- in vielen Fällen projektspezifische ID vergeben, Geonames kann angereichert werden (nicht für schwer lokalisierbare oder fiktionale Orte).  
 - Ev. antike Orte auf Pelagio (o.ä.) referenzieren  
 - Tagging orientiert sich an Personen.
+- Bei näher spezifizierten Orten, z. B. Bocken bei Horgen, werden beide Orte mit als eine Entität getaggt (Bocken bei Horgen referenziert als Bocken, nicht zusätzlich noch Bocken)
+- Absendeorte bei Briefen: wenn keine Ort im Briefkopf steht, der Absendeort aber aus dem Inhalt erschlossen werden kann, wird er im Header als "ergänzte Angabe" markiert
+- Wenn Orte allgemein genannt sind, jedoch spezifischer gemeint sind, wird der spezifische Ort getaggt (z.B. Sils --> fast immer Sils-Baselgia gemeint)
 
 #### Werke
 
@@ -527,7 +531,7 @@ Die Anwendung des Transkribus-Taggings wird in der Transkribus-Dokumentation gen
 - Wie codieren wir Paragraphen, die nicht auf einer Seite enden, um keine Validierungsprobleme zu kriegen? [haben das am 25.10.24 besprochen, bis ein konkretes Tag erstellt ist, markiere ich die Vorkommnisse mit `\fml\` = fix me later]  
 - verwendete Transkribus-Tags, die in TEI XML konvertiert werden: unclear, gap, add, supplied, underlined, strikethrough, bold, italic, sic
 
-### Textstruktur Briefe
+### Textstruktur/Auszeichnung Briefe
 
 
 
@@ -550,9 +554,10 @@ Letter-Wrapper, wird automatisch in der Konversion erzeugt:
 
 - Hauptteil/Absätze (`<p>`)  
     
-- Briefschluss (`<closer>`, `<signed>`, `<dateline>`, `<salute>`)  
+- Briefschluss (`<closer>`, `<signed>`, `<dateline>`, `<salute>`)  --> in `<signed>` kommt nur die Unterschrift, auch wenn auf der selben Zeile noch andere Wörter stehen (z.B. Deine `<signed>Annemarie</signed>`)
     
 - Postscriptum (`<postscript><p>`)  
+--> falls das Postscript wegen fehlendem Platz auf der ersten Seite oder sonstwo steht, wird es der Brieflogik entsprechend trotzdem ans Ende des Briefes gesetzt
     
 - Adresse (`<ab>`,`<address>`, `<addrLine>`)  
     
@@ -569,6 +574,7 @@ Letter-Wrapper, wird automatisch in der Konversion erzeugt:
     ```
 
 - Gibt es auf jeder Briefseite einen Letterhead: `<seg type=letterhead">`. Die einzelnen Zeilen müssen nicht mehr ausgezeichnet werden
+!!! ACHTUNG: Briefköpfe entsprechen nicht zwingend dem Absendeort
 - Gibt es nach dem '<closer>' noch einen letterhead, kommt dieser in ein '<ab><seg type="letterhead"></seg></ab>'
     
 - Stempel werden so einfach wie möglich mit Datum und Ort ausgezeichnet; komplexere Beobachtungen an Stempeln (z.B. Bezüge zum Briefinhalt) werden als Kommentar hinterlegt.
@@ -576,8 +582,8 @@ Letter-Wrapper, wird automatisch in der Konversion erzeugt:
 
 ```xml
 <seg type="postmark">
-  <date>20. Januar 1935</date>
-  <placeName>Berlin</placeName>
+  <lb/>20. Januar 1935
+  <lb/>Berlin
 </seg>
 ```
 
@@ -592,7 +598,7 @@ Letter-Wrapper, wird automatisch in der Konversion erzeugt:
 
 
 
-- Postkarten-Vorderseite: Aufschriften/Text werden nicht transkribiert
+- Postkarten-Vorderseite: Aufschriften/Text werden nach eigenem Erwägen transkribiert (v.a. Ortsbezeichnungen, kein Anspruch auf Vollständigkeit)
 
 - Manuelle Nummerierung/Seitenzahl:
 - `<fw type="pageNum" place="top/bottom etc."></fw>`
@@ -604,6 +610,7 @@ Letter-Wrapper, wird automatisch in der Konversion erzeugt:
 
 - Langer Zusatz, der nich als Gruss gilt:
 `<div type="attached" hand="person_ID">`
+- Keine französische Interpunktion, d.h. keine Leerschläge vor Doppelpunkt und Anführungszeichen.
 
 
 ### Textstruktur Kleine Formen

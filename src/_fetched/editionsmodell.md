@@ -142,7 +142,7 @@ Stellenkommentare haben zwei grundlegende Funktionen:
     - Beispiel für inline-Quellenenangabe: Insbesondere die Zeitschrift fungierte "[s]eit Ende der 1920er-Jahre [...] als 'schneller Brüter' einer Geisteshaltung, welche dem Liberalismus abschwor und mit diesem auch den Marxismus, der als verwandt betrachtet wurde, vernichten wollte" (Tanner 2023, S. 53).
     - Oder: Insbesondere die Zeitschrift fungierte, so Tanner (2023, S. 53), "[s]eit Ende der 1920er-Jahre [...] als 'schneller Brüter' einer Geisteshaltung, welche dem Liberalismus abschwor und mit diesem auch den Marxismus, der als verwandt betrachtet wurde, vernichten wollte".
 - Bei Wiederholung von Quellenangaben ist "(ebd.)" erlaubt und wird ebenfalls referenziert. 
-- Titel von Primärwerken werden nicht in Anführungszeichen (oder kursiv etc.) gesetzt, wenn sie referenziert werden (/ausnahmen, was nicht referenziert werden kann: z.B. ein Reihentitel oder der Titel einer Rezension: Schwarzenbachs Rezension über `Schwarzenbachs Rezension über <rs type="smallform" key="smallform_0011" xml:id="r11">"Abenteuer" von Klaus Mann</rs>…)
+- Titel von Primärwerken werden nicht in Anführungszeichen (oder kursiv etc.) gesetzt, wenn sie referenziert werden (/ausnahmen, was nicht referenziert werden kann: z.B. ein Reihentitel oder der Titel einer Rezension: Schwarzenbachs Rezension über `Schwarzenbachs Rezension über <rs type="smallform" key="smallform_0011" xml:id="r11">"Abenteuer" von Klaus Mann</rs>…)`
 
 **Referenzierung von Briefen**
 - Mindestangabe: Name der Korrespondent:innen und Datumsangabe
@@ -218,13 +218,13 @@ Typo- oder Manuskript
     - Framework erlaubt bei Klick auf Pfeil am Anfang der Zeile die Auswahl break "no" oder "yes" 
     - Geht die Silbentrennung oder das zusammengesetzte Wort über zwei Seiten hinweg, folgt nach dem `<pb>` das `<lb/>` mit dem enstprechenden Attribut "yes" oder "no"
 
-- Verszeilen (Beispiel: smallform_0011): 
-```xml 
-<lg> 
-    <l> Vers 1 </l>
-    <l> Vers 2 </l>
-</lg>
-```
+- Verszeilen (Beispiel: smallform_0011):
+    ```xml 
+    <lg> 
+        <l> Vers 1 </l>
+        <l> Vers 2 </l>
+    </lg>
+    ```
 
 - Paragraphen: 
     `<p>` Das ist ein Paragraph `</p>`
@@ -356,23 +356,23 @@ Listen und Tabellen werden soweit möglich inhaltlich strukturiert wiedergegeben
 
 - Listen `<list>`, `<item>`  
 - Tabellen:
+    
+    ```xml
+    <p>
+        <table rows="2" cols="2">
+            <row>
+                <cell>Pullover</cell><cell>1 Stück</cell>
+            <row>
+            </row>
+                <cell>Hosen</cell><cell>2 Stück</cell>
+            </row>
+        </table>
+    </p>
+    ```
 
-```xml
-<p>
-    <table rows="2" cols="2">
-        <row>
-            <cell>Pullover</cell><cell>1 Stück</cell>
-        <row>
-        </row>
-            <cell>Hosen</cell><cell>2 Stück</cell>
-        </row>
-    </table>
-</p>
-```
-
-\[Einfache Tabellen sind als Listen darzustellen\]
-
-Sonderzeichen in Tabellen: Unterführungszeichen bzw. 'ditto marks', die eine Wiederholung abkürzen, werden als Spezialzeichen eingeführt: `〃` (siehe auch: https://graphemica.com/%E3%80%83)
+    \[Einfache Tabellen sind als Listen darzustellen\]
+    
+    Sonderzeichen in Tabellen: Unterführungszeichen bzw. 'ditto marks', die eine Wiederholung abkürzen, werden als Spezialzeichen eingeführt: `〃` (siehe auch: https://graphemica.com/%E3%80%83)
 
 ### Normalisierungen
 
@@ -511,11 +511,11 @@ Für alle Editor:innen-Kommentare (Überischtskommentare und Sachkommentare) gil
 - Eigene Textregion um die Fussnote setzen. Die Textregion in Transkribus ans Ende aller Textregionen auf der Seite verschieben. 
 - Muss in Transkribus mit eigenem tagging \fml\ markiert werden (s.u.). 
 - Codierung in Oxygen mit Textanker (vgl. https://tei-c.org/release/doc/tei-p5-doc/en/html/CO.html#COXR):
-```xml=
-annotated text <ref target="#o5" type="noteAnchor">⁵</ref>
-<!-- ... -->
-<note xml:id="o5" type="footnote">text of annotation</note>
-```
+    ```xml=
+    annotated text <ref target="#o5" type="noteAnchor">⁵</ref>
+    <!-- ... -->
+    <note xml:id="o5" type="footnote">text of annotation</note>
+    ```
 -> Die Nummerierung der Fussnoten, d.h.die xml:id im note-element sowie das korrespondierende target-attribut im ref-element werden manuell gesetzt, die Nummerierung beginnt bei "o1". 
 - Im (sehr seltenen) Falle von fussnoten ist der `type="endnote"`, die übrigen Auszeichnung bleibt sich gleich.
 
@@ -575,27 +575,28 @@ Letter-Wrapper, wird automatisch in der Konversion erzeugt:
 
 - Gibt es auf jeder Briefseite einen Letterhead: `<seg type=letterhead">`. Die einzelnen Zeilen müssen nicht mehr ausgezeichnet werden
 !!! ACHTUNG: Briefköpfe entsprechen nicht zwingend dem Absendeort
-- Gibt es nach dem '<closer>' noch einen letterhead, kommt dieser in ein '<ab><seg type="letterhead"></seg></ab>'
+- Gibt es nach dem `<closer>` noch einen letterhead, kommt dieser in ein `<ab><seg type="letterhead"></seg></ab>`
     
 - Stempel werden so einfach wie möglich mit Datum und Ort ausgezeichnet; komplexere Beobachtungen an Stempeln (z.B. Bezüge zum Briefinhalt) werden als Kommentar hinterlegt.
 - Stempel werden in `<ab/>` nach der Adresse getaggt 
-
-```xml
-<seg type="postmark">
-  <lb/>20. Januar 1935
-  <lb/>Berlin
-</seg>
-```
+    
+    ```xml
+    <seg type="postmark">
+      <lb/>20. Januar 1935
+      <lb/>Berlin
+    </seg>
+    ```
 
 - Unleserlicher Poststempel wird nicht erwähnt
-- Postkarten-Abbildung wird direkt nach dem `<pb>` in ein `<figur>`- Element analog der Kleinen Formen verpackt:    
+- Postkarten-Abbildung wird direkt nach dem `<pb>` in ein `<figure>`- Element analog der Kleinen Formen verpackt:    
     
- `<figure>`  
-    `<head resp="editor">[Von Herausgeber:innen verliehener Titel der Abbildung]</head>`
-    `<byline>[Ggfls. Autor:in der Fotografie. Jedoch nur, wenn bekannte/r Fotograf:in]</byline>`
-    `<p>[Postkarten-Aufdruck, wenn vorhanden, z.B. Grüsse aus Arosa]</p>`
-    `</figure>`   
-
+    ```xml
+    <figure>
+        <head resp="editor">[Von Herausgeber:innen verliehener Titel der Abbildung]</head>
+        <byline>[Ggfls. Autor:in der Fotografie. Jedoch nur, wenn bekannte/r Fotograf:in]</byline>
+        <p>[Postkarten-Aufdruck, wenn vorhanden, z.B. Grüsse aus Arosa]</p>
+    </figure>
+    ```
 
 
 - Postkarten-Vorderseite: Aufschriften/Text werden nach eigenem Erwägen transkribiert (v.a. Ortsbezeichnungen, kein Anspruch auf Vollständigkeit)

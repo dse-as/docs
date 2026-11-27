@@ -190,8 +190,13 @@ Publikation
 
 Typo- oder Manuskript
 - Grundsätzlich dieselben Regeln wie für die Publikationen
-- Texte ohne Titel wird in der Regel der vom Archiv vergebene Titel oder der in früheren Editionen gebräuchliche Titel in eckigen Klammern gesetzt. z.B. [Eine Frau zu sehen]
-    - Diese Titel müssen im Übersichtskommentar erklärt werden.- 
+- Für Texte ohne Titel wird in der Regel der vom Archiv vergebene Titel oder der in früheren Editionen gebräuchliche Titel in eckigen Klammern gesetzt. z.B. [Eine Frau zu sehen]
+    - Die Wahl dieser Titel müssen im Übersichtskommentar erklärt werden.
+- Wenn das Typo- oder Manuskript eine Vorstufe einer ebenfalls edierten Publikation darstellt oder ein Teil mehrerer Textstufen ist, muss der Titel mit einem **editorischen Untertitel** ergänzt werden. 
+
+#### Archiv-Beschreibung für Smallform-Typo- und Manuskripte
+
+- Da in der Regel 
 
 
 ### Zeilen- und Seitenumbrüche, Paragraphen, Leerzeilen 

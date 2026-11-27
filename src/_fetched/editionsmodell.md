@@ -29,7 +29,18 @@ Diese Forschungsperspektiven werden unter anderem durch den drei Bereichen zugeo
 
 ## Kommentare DSE-AS
 
-Grundsätzliche Zugänge zum Werk werden durch editoriale Kommentare aufgezeigt. Eine ähnliche Funktion haben Kommentare zu ganzen Reisen (Reisekommentare), diese sind über über das Reise-Register zugänglich und werden von jedem Edendum, das einer Reise zugeordnet ist, verlinkt. Auf der Ebene ganzer Korrespondenzen werden Korrespondenzkommentare verfasst, diese aber auch auf Dokumentebene eingeblenden (ausklappbar). Bei den Kleinen Formen wird zwischen dem 'obligatorischen' Überblickskommentar im TEI-Header und dem Stellenkommentar im Primärtext unterschieden. Im Falle der Briefe werden Überblickskommentare pro Dokument nur punktuell verfasst, da grundlegende Informationen schon im Korrespondenzkommentar gesammelt sind. 
+Grundsätzliche Zugänge zum Werk werden durch editoriale Kommentare aufgezeigt. Eine ähnliche Funktion haben Kommentare zu ganzen Reisen (Reisekommentare), diese sind über über das Reise-Register zugänglich und werden von jedem Edendum, das einer Reise zugeordnet ist, verlinkt. Auf der Ebene ganzer Korrespondenzen werden Korrespondenzkommentare verfasst, diese aber auch auf Dokumentebene eingeblenden (ausklappbar). Bei den Kleinen Formen wird zwischen dem 'obligatorischen' Überblickskommentar im TEI-Header und dem Stellenkommentar im Primärtext unterschieden. Im Falle der Briefe werden Überblickskommentare pro Dokument nur punktuell verfasst, da grundlegende Informationen schon im Korrespondenzkommentar gesammelt sind.
+
+### Inhaltliche Grundregeln für alle Kommentar-Kategorien
+
+**1. Wissenschaftliche Nachvollziehbarkeit**
+Kommentare müssen nicht durchwegs mit Fussnoten versehen werden, wo sich die Informationen auf ein allgemeines Grundwissen (insbesondere über die Weltgeschichte und über Schwarzenbach) beziehen. Wo immer sich Detailinformationen belegen lassen, sollte dies jedoch geschehen. Dabei ist die Verknüpfung mit Edenda oder der Verweis auf Meta-Kommentare höher zu gewichten als der Verweis auf Sekundärliteratur (als bibliographische Referenz). 
+
+**2. Sprache**
+Kommentare sollen für ein fachfremdes Publikum grundsätzlich verständlich sein. Literaturwissenschaftliche oder editionsphilologische Begriffe, die nicht selbsterklärend sind, können verwendet werden, sollten jedoch jeweils kurz paraphrasiert werden. 
+Auf eine diskriminierungssensible Sprache wird geachtet. Genauere Regeln hierzu finden sich in den Richtlinien zum diskriminierungssensiblen Edieren (siehe https://hackmd.io/@DSE-AS/By7zZj4UZl). 
+Historische Begriffe, die diskriminierend sind und/oder problematische Konzepte wiedergeben, sollen nur wenn nötig, und dann in Anführungszeichen verwendet werden. Besonders zu beachten sind Begriff des Nationalsozialismus, z.B. "das dritte Reich", "Halbjuden", "Anschluss". 
+
 
 ### Kommentare auf Meta-Ebene
 
@@ -192,11 +203,43 @@ Typo- oder Manuskript
 - Grundsätzlich dieselben Regeln wie für die Publikationen
 - Für Texte ohne Titel wird in der Regel der vom Archiv vergebene Titel oder der in früheren Editionen gebräuchliche Titel in eckigen Klammern gesetzt. z.B. [Eine Frau zu sehen]
     - Die Wahl dieser Titel müssen im Übersichtskommentar erklärt werden.
-- Wenn das Typo- oder Manuskript eine Vorstufe einer ebenfalls edierten Publikation darstellt oder ein Teil mehrerer Textstufen ist, muss der Titel mit einem **editorischen Untertitel** ergänzt werden. 
-
+- Wenn das Typo- oder Manuskript eine Vorstufe einer ebenfalls edierten Publikation darstellt oder ein Teil mehrerer Textstufen ist, muss der Titel mit einem **editorischen Untertitel** ergänzt werden.
+    - Codierung: ``<title type="desc">``[Editorischer Untertitel]``</title>`` 
+    - Editorische Untertitel müssen in der Regel nicht codiert werden, sondern werden automatisch als 'quickfix' neben der Titel-Zeile im Autormodus angeboten: 
+    - Festzuhalten im editorischen Untertitel in dieser Reihenfolge: 
+        - Stufe (falls mehrere vorhanden): Erste/Zweite etc. Textstufe,
+        - Form: Typoskript, Typoskript-Durchschlag, Manuskript
+            - Bei mehreren Durchschlägen werden diese nach Bearbeitungsrad differenziert: erster Typoskript-Durchschlag [= stärker überabreitet], zweiter Typskript-Durchschlag [= weniger überarbeitet, liegt in der Regel nur als Digitalisat, nicht als ediertes Dokument vor]
+        
+    -> Beispiele:
+    smallform_0041 (edierte Textstufe)
+    ```xml
+    <titleStmt> 
+        <title>Krankenhaus-Nacht </title>
+        <title type="desc">Erste Textstufe, erster Typoskript Durchschlag</title>
+    </titleStmt>
+    ```
+    smallform_0042 (nicht-edierte Textstufe)
+    ```xml
+    <titleStmt> 
+        <title>Krankenhaus-Nacht </title>
+        <title type="desc">Erste Textstufe, zweiter Typoskript-Durchschlag</title>
+    </titleStmt>
+    ```
 #### Archiv-Beschreibung für Smallform-Typo- und Manuskripte
 
-- Da in der Regel 
+- Da Smallforms nur im Fall von Typo- oder Manuskripten eine Beschreibung ihrer Archiv-Provenienz benötigen, wird die das Element msDesc nur in diesen Fällen dem Tei-Header hinzugefügt.
+- Codierungsbeispiel: 
+    ```xml
+            <msDesc>
+              <msIdentifier>
+                <repository>Schweizerisches Literaturarchiv (SLA)</repository>
+                <collection>Nachlass Annemarie Schwarzenbach</collection>
+                <idno>A-2/15-c</idno>
+              </msIdentifier>
+            </msDesc> 
+    ```
+- In der Regel muss das msDesc-Element nicht händisch in den Code eingefügt werden. Wird in der Smallform-TEI-Header-Maske das Dokument als Typo- oder Mansukript via Dropdown definiert, erscheint automatisch ein Quickfix-Vorschlag, automatisiert das msDesc-Element hinzuzufügen.
 
 
 ### Zeilen- und Seitenumbrüche, Paragraphen, Leerzeilen 
@@ -210,7 +253,7 @@ Typo- oder Manuskript
     <p><lb xml:id="dummy_r_3_tl_1" break="no"/>
         Am 6. Juni 1939 kauften Ella Maillart und ich beim Bäcker ...</p>
     ```
-
+- Paragraphen sind insbesondere in Typo- und Mansukripten nicht immer zweifelslos als solche auszumachen: Ein Zeilenbruch kann auch dann einen Paragraphen markieren, wo die Zeile (beinahe) ausgefüllt ist. Wo die Textstruktur einen Paragraph nahelegt (typographisch etwa durch Einzüge; semantisch durch vorhergehende ähnliche Paragraphen, etwa im Falle von Dialogen) darf ein Paragraph stillschweigend eingefügt werden.
 - zeilengenaue Transkription: 
     - `<lb break="yes">`: Standardsituation: Zeilenbruch trennt bruchunabhängige, distinkte Wortbestandteile (z.B. Aktien-Gesellschaft). Das Hyphen bleibt immer bestehen.
     - `<lb break="no">`: Ausnahme: Zeilenbruch trennt keine distinkte Wortbestandteile, sondern eine Zeilenbruch-Silbentrennung. Hyphens vor break "no" fallen weg/werden gelöscht [= gewollte Abweichung vom DTA Bf]
@@ -261,12 +304,21 @@ Wo alle Paragraphen durch zusätzlichen Abstand getrennt werden, wird dieser nic
 - eingefügte Korrekturen zwischen den Zeilen, am Rand, am Anfang oder am Ende der Seite werden am richtigen Platz eingefügt und mit der Angabe zum Ort, wo sie ursprünglich standen, getaggt. Einfügezeichen werden nicht wiedergegeben. Falls in einem gedruckten Text die 
 schriftliche Korrektur einer bestimmten Person nachweisbar ist, wird @hand verwendet:
 
-`<add place="above" hand="#person">`  
+    `<add place="above" hand="#person">`  
 `<add place="below"` `<add place="right"` `<add place="left"` `<add place="top"` `<add place="bottom>"`
 
--Von Hand eingefügte Korrekturen, die sich in grosser Anzahl auf das gleiche Phänomen beziehen, werden nicht getaggt. Solche Phänomene sind bspw. von Hand gesetzte Akzente in französischen Typoskrypten
+> [!NOTE] Verwendung des add-Elements
+> Die Spezifizierung des Orts (place="above" etc.) im add-element bezeichnet *von wo* die Zeichenfolge in den Fliesstext eingefügt wurde. Nicht jede Hinzufügung im Text lässt sich so verstehen. Wenn beispielsweise zwischen zwei Zeilen eine Bemerkung geschrieben wurde, die nicht als Einzufügendes in eine bestimmte Stelle des Fliesstextes zu verstehen ist, darf diese nicht als add-element codiert werden.Stattdessen muss diese Hinzufügung analog zu einer [Fussnote in der Quelle]([###Kommentar/Fussnote–in–der-Quelle]) verstanden werden. Das add-Element sagt etwas über die semantische Ordnung des Textes und nur sekundär über dessen topologische Ordnung aus.
+- Von Hand eingefügte Korrekturen, die sich in grosser Anzahl auf das gleiche Phänomen beziehen, werden nicht getaggt. Solche Phänomene sind bspw. von Hand gesetzte Akzente in französischen Typoskrypten
+- Auslassungszeichen ... werden stillschweigend um ein Leerzeichen zu Beginn ergänzt, falls noch nicht vorhanden.
+- Nicht abgeschlossene Zitate in doppelten Anführungszeichen werden zwar um ein quote-element (siehe Unterkapitel [Zitate](###Zitate) ergänzt, das hinzugefügte quote-element muss jedoch in einem Kommentar als editorische Ergänzung ausgewiesen werdnen.
 
-- Auslassungszeichen "..." werden stillschweigend um ein Leerzeichen zu Beginn ergänzt, falls noch nicht vorhanden.
+### Fallengelassene/unzugehörige Textteile
+
+Text kann zwar materiell zu einem Dokument gehören (etwa auf der Rückseite/der Marginalie eines Dokuments) und/oder mit dessen Entstehungsprozess verbunden sein (wenn auf einem Absatz ein alternativer Textanfang begonnen und abgebrochen, aber nicht gestrichen wurde), trotzdem diesem inhaltlich nicht (länger) zugehören.
+- In der Regel werden diese Textteile Transkribiert und codiert.
+- Damit der Text in Leseausgabe trotzdem nicht erscheint und in der diplomatischen Umschrift als fallgengelassen oder unzugehörig verstanden werden kann, wird er in ein choice-sic-corr-element verpackt. Framework-Button: ![image](editionsmodell/HyvufmPk7g.png)
+- Das darin enthaltene corr-Unterlement wird mit einem Leerschlag gefüllt (= 1 whitespace)  
 
 ### Fehlerhafte Schreibweisen
 
@@ -285,10 +337,14 @@ schriftliche Korrektur einer bestimmten Person nachweisbar ist, wird @hand verwe
 - `<gap />` Mit `@reason` werde die Gründe angegeben: "`illegible`" / "`lost`" (bei Textverlust)
 - Framework-Button, durch Doppelklick auf die Markierung lassen sich die Optionen auswählen. 
 
+
 ### Unsichere Lesungen 
 (framework)
 
 - `<unclear>` parteiisch `<\unclear>`
+
+> [!NOTE] lost vs illegible vs gap
+> Dieselbe Textstelle kann je nach editorischer Interpretation als unleserlich (illegible) oder als unsichere Lesung (unclear) angegeben werden: Wenn der:die Editor:in es entziffern kann, aber nicht sicher ist, wird die Entzifferung als unclear codiert, wenn sie es nicht kann/will, als illegible. Eine gap ist jedoch immer eine äusserliche Verderbnis des Textes, d.h. eine z.B. eingerissene/gelochte/verbrannte Stelle. 
 
 ### Hervorhebungen im Text 
 (framework)
@@ -327,6 +383,7 @@ Wird innerhalb eines Dokuments nur kurz von der Ausgangssprache in einen andere 
 (framework)
 
 - Werden mit `<quote>` gekennzeichnet, Anführungszeichen in der Quelle werden dadurch ersetzt.  
+- Nicht abgeschlossene Zitate in doppelten Anführungszeichen werden zwar um ein quote-element ergänzt, das hinzugefügte quote-element muss jedoch in einem Kommentar als editorische Ergänzung ausgewiesen werdnen.
 - ACHTUNG: Anführungszeichen können auch in anderem Sinne verwendet werden (z. B. Nennung eines Titels, Ironisierung etc.), dann kein `<quote>Zitat</quote>`, sondern normale Anführungszeichen.
 
 ### Hochstellen, Tiefstellen 
@@ -522,7 +579,9 @@ Für alle Editor:innen-Kommentare (Überischtskommentare und Sachkommentare) gil
     <note xml:id="o5" type="footnote">text of annotation</note>
     ```
 -> Die Nummerierung der Fussnoten, d.h.die xml:id im note-element sowie das korrespondierende target-attribut im ref-element werden manuell gesetzt, die Nummerierung beginnt bei "o1". 
-- Im (sehr seltenen) Falle von fussnoten ist der `type="endnote"`, die übrigen Auszeichnung bleibt sich gleich.
+- Im (sehr seltenen) Falle von Endnoten ist der `type="endnote"`, die übrigen Auszeichnung bleibt sich gleich.
+- Annotationen durch die Autorin am Textrand, die einen Metakommentar im Schreibprozess darstellen (kann in Typo- oder Manuskripten auftauchen) sollen nicht als Ergänzung des Textes (add-Element) codiert werden, da sie nicht zum Fliesstext gehören. Stattdessen werden sie wie eine Anmerkung/Fussnote der Autorin behandelt.
+    - Der "noteAnchor" ist in diesem Fall immer ein Sternchen "*", da dieses durch die Editor:in gesetzt wurde, sollte dieser Umstand kommentiert werden.
 
 ### Transkribus-Tagging
 

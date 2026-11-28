@@ -476,9 +476,11 @@ Listen und Tabellen werden soweit möglich inhaltlich strukturiert wiedergegeben
 - Personennamen werden grundsätzlich getaggt. Familienname und Vornamen usw. werden nicht unterschieden.  
 - Pronomen werden in der Regel nicht getaggt. Ausnahme: Eine Person wird nie namentlich genannt oder die Stelle ist ohne Kontextwissen ambivalent.  
 - Übernamen sind zu taggen. Sie sind in der Datenbank als alternative Namen zu vermerken.  
-- Titel (z.B. 'der Prof.') ohne Namen werden getaggt.  
-- Christine: Informativer Mehrwert in Registereinträgen wäre die Stellung der Person vis-à-vis Schwarzenbach. Könnte man heterogen halten.
+- Titel (z.B. 'der Prof.') ohne Namen werden getaggt (vorausgesetzt, die Person ist benennbar und nicht fiktional, dazu s.u.).  
+- Christine: Informativer Mehrwert in Registereinträgen wäre die Stellung der Person vis-à-vis Schwarzenbach. In der Regel werden hierfür die Kategorien 'Freund:in' und 'Bekannte' verwendet, wobei die Schwelle zwischen den beiden Kategorien eine editorisch Entscheidung darstellt
 - Absender:innen und Empfänger:innen in den Briefen werden nicht referenziert, da sie in den Metadaten sind. 
+- Fiktionale Figuren *aus Werken von Schwarzenbach* werden, falls sie über einen Vor- oder Nachnamen verfügen, getaggt. Im Feld 'Bemerkung' wird eine kurze Information zu ihrer Funktion (z.B. Freund:in der Hauptfigur XY) zur besseren Identifizierung gegeben. 
+- Fiktionale Figuren aus anderen Werken werden nicht getaggt, stattdessen wird mithilfe eines Stellenkommentars auf das Werk (bibliographische Verlinkung) verwiesen (falls dieses nicht bereits in der Quelle auftaucht und verlinkt werden kann).
 
 
 #### Organisationen

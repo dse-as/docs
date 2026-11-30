@@ -157,8 +157,9 @@ Stellenkommentare haben zwei grundlegende Funktionen:
 
 **Referenzierung von Briefen**
 - Mindestangabe: Name der Korrespondent:innen und Datumsangabe
-- Referenziert wird nur die Datumsangabe
-- Datumsangabe: "18. August 1931" (Monat immer ausschreiben)
+- Referebtuert werden die gesamten Briefangaben, die Korrespondent:in wird nicht eigens referenziert (Z. B.  Vgl. diesbezüglich den `<rs type="letter" key="letter_0830" xml:id="r62">Brief an Dominique Schlumberger vom 17. Aug. 1929</rs>`)
+- Datumsangabe: "17. Aug. 1929" --> abgekürzte Monatsangaben, keine Zahlen
+- Angabe Korrespondent:in: je nach Kontext nicht nötig oder nur Nachname
 
 **Seitenzahlen**
     - S. 14–15 (Leerschlag nach Seite, Halbgeviertstrich, kein 'f.'/'ff.'). Bei mehreren nicht aufeinanderfolgenden Seitenzahlen wird ein Komma verwendet (S. 44, 48)
@@ -197,15 +198,24 @@ Publikation
 - Wortfolge wird aus der Publikation übernommen.
 - Absätze im Originaltitel werden durch Punkte ersetzt.
 - Renderings (Kursivierung, Fettschreibung) werden grundsätzlich weggelassen. 
-    - Ausnahme: Kursivierte Titel von Werke werden durch ein leeres Rendering-Element markiert. 
+    - Ausnahme: Kursivierte Titel von Werke werden durch ein leeres Rendering-Element markiert.
+- Punkte oder Gedankenstriche am Ende des Titels (z.B. "Beni Zainab.") werden beibehalten
 
 Typo- oder Manuskript
 - Grundsätzlich dieselben Regeln wie für die Publikationen
 - Für Texte ohne Titel wird in der Regel der vom Archiv vergebene Titel oder der in früheren Editionen gebräuchliche Titel in eckigen Klammern gesetzt. z.B. [Eine Frau zu sehen]
     - Die Wahl dieser Titel müssen im Übersichtskommentar erklärt werden.
 - Wenn das Typo- oder Manuskript eine Vorstufe einer ebenfalls edierten Publikation darstellt oder ein Teil mehrerer Textstufen ist, muss der Titel mit einem **editorischen Untertitel** ergänzt werden.
-    - Codierung: ``<title type="desc">``[Editorischer Untertitel]``</title>`` 
-    - Editorische Untertitel müssen in der Regel nicht codiert werden, sondern werden automatisch als 'quickfix' neben der Titel-Zeile im Autormodus angeboten: 
+    - Codierung: 
+    ```xml 
+    <titleStmt> 
+    <title></title>
+        <title type="desc">[Editorischer Untertitel]
+        </title>
+</titleStmt>
+```
+
+- Editorische Untertitel müssen in der Regel nicht codiert werden, sondern werden automatisch als 'quickfix' neben der Titel-Zeile im Autormodus angeboten: 
     - Festzuhalten im editorischen Untertitel in dieser Reihenfolge: 
         - Stufe (falls mehrere vorhanden): Erste/Zweite etc. Textstufe,
         - Form: Typoskript, Typoskript-Durchschlag, Manuskript

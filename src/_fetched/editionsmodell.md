@@ -209,11 +209,10 @@ Typo- oder Manuskript
     - Codierung: 
     ```xml 
     <titleStmt> 
-    <title></title>
-        <title type="desc">[Editorischer Untertitel]
-        </title>
-</titleStmt>
-```
+        <title></title>
+        <title type="desc">[Editorischer Untertitel]</title>
+    </titleStmt>
+    ```
 
 - Editorische Untertitel müssen in der Regel nicht codiert werden, sondern werden automatisch als 'quickfix' neben der Titel-Zeile im Autormodus angeboten: 
     - Festzuhalten im editorischen Untertitel in dieser Reihenfolge: 

@@ -266,7 +266,7 @@ Typo- oder Manuskript
 - zeilengenaue Transkription: 
     - `<lb break="yes">`: Standardsituation: Zeilenbruch trennt bruchunabhängige, distinkte Wortbestandteile (z.B. Aktien-Gesellschaft). Das Hyphen bleibt immer bestehen.
     - `<lb break="no">`: Ausnahme: Zeilenbruch trennt keine distinkte Wortbestandteile, sondern eine Zeilenbruch-Silbentrennung. Hyphens vor break "no" fallen weg/werden gelöscht [= gewollte Abweichung vom DTA Bf]
-        - In Transkribus werden Hyphens, die Wörter beim Zeilenbruch teilen, als Negationszeichen `¬` transkribiert. In der Transformation von PAGE XML zu TEI XML werden die Negationszeichen `¬` gelöscht und mit`<lb break="no">` ungewandelt.
+        - In Transkribus werden Hyphens, die Wörter beim Zeilenbruch teilen, als Negationszeichen `¬` transkribiert. In der Transformation von PAGE XML zu TEI XML werden die Negationszeichen `¬` gelöscht und mit`<lb break="no">` ungewandel (Sonderzeichen ¬ auf Mac = option + l)
         - Für die diplomatische Ausgabe wird `<lb break="no">` wieder mit einem trennenden Hyphen ergänzt. 
         - Beispiel aus dem TEI (https://tei-c.org/release/doc/tei-p5-doc/en/html/examples-lb.html#index-egXML-d39e39737):  
     ```xml

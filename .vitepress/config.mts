@@ -143,6 +143,10 @@ export default defineConfig({
     },
 
     outline: {
+      // Most pages put their structure in ### (## holds only a few chapters).
+      // #### would make long pages' outlines unwieldy; set `outline: [2, 4]` in a
+      // page's frontmatter where level 4 matters.
+      level: [2, 3],
       label: 'Auf dieser Seite'
     },
 

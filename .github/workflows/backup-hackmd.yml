@@ -44,10 +44,29 @@ jobs:
       uses: pdaengeli/use-saxon-he-j@13.1
       with:
         args: -xsl:hackmd-backup/process-hackmd.xsl -it
-    - run: mkdir -p src/_fetched/transkribus-dokumentation src/_fetched/editionsmodell src/_fetched/interface-model-dseas src/_fetched/register-model-dseas src/_fetched/oxygen-docu src/_fetched/non-discrimination src/_fetched/archival-witnesses
     - run: tree hackmd-backup
     - run: cat hackmd-backup/_fetched/img-urls.txt
-    - run: curl -L -K hackmd-backup/_fetched/img-urls.txt
+    # Start each pad's image folder from scratch, so images removed from a pad are
+    # deleted here too. Only for pads whose Markdown was regenerated non-empty in
+    # this run (the XSLT step fails the job on unreadable input), so a broken fetch
+    # cannot wipe a page's images.
+    - name: Remove previously fetched images
+      run: |
+        for f in hackmd-backup/_fetched/*.xhtml; do
+          slug=$(basename "$f" .xhtml)
+          if [ -s "$f" ] && [ -s "src/_fetched/$slug.md" ]; then
+            rm -rf "src/_fetched/$slug"
+          fi
+        done
+    # --fail: an HTTP error must fail the job instead of saving the error page as
+    # an image (the old images are already removed at this point, nothing is
+    # committed). --create-dirs creates src/_fetched/<slug>/ as needed.
+    - name: Download images
+      run: |
+        if [ -s hackmd-backup/_fetched/img-urls.txt ]; then
+          curl --fail --silent --show-error --location --retry 3 --create-dirs \
+            -K hackmd-backup/_fetched/img-urls.txt
+        fi
     - name: Set commit message
       id: commit_message_step
       run: |
@@ -61,5 +80,8 @@ jobs:
     - uses: stefanzweifel/git-auto-commit-action@v5
       with:
         commit_message: ${{ steps.commit_message_step.outputs.commit_message }}
-        file_pattern: 'src/_fetched/*.md src/_fetched/**/*.png'
+        # The whole folder: stages new, changed and deleted files of every image type.
+        # (A list of per-extension globs would fail `git add` whenever one of them
+        # matches no file, e.g. when no pad has a .gif.)
+        file_pattern: 'src/_fetched/'
         skip_fetch: true

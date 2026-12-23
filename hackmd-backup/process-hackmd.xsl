@@ -23,19 +23,22 @@
       </xsl:result-document>
     </xsl:for-each>
     
-    <!-- gather image urls and set output paths -->
+    <!-- gather image urls and set output paths (curl config for `curl -K`) -->
+    <!-- Match the upload URL itself rather than the Markdown around it, so that several
+         images per line, HackMD's resize syntax `![](url =300x)` and titles are all found.
+         The file name must be a plain name (no `/`, `..`, spaces or quotes): it comes from
+         pad text and ends up in a curl config and an output path. SVG is left out on
+         purpose, because an SVG opened directly on the docs domain can run scripts. -->
     <xsl:result-document href="hackmd-backup/_fetched/img-urls.txt" method="text" encoding="UTF-8">
       <xsl:for-each select="uri-collection('_fetched/?select=*.xhtml')">
         <xsl:variable name="filename" select=".=>replace('.*/(.*?)\.xhtml','$1')"/>
-        <xsl:analyze-string select="doc(.)//*:div[contains-token(@class,'markdown-body')]/text()" 
-          regex="\[.*\]\(http.*_uploads/(.*?\.(png|jpe?g))\)">
-          <xsl:matching-substring>
-            <xsl:text>url = https://hackmd.io/_uploads/{regex-group(1)}&#xA;</xsl:text>
-            <xsl:text>output = src/_fetched/{$filename}/{regex-group(1)}&#xA;</xsl:text>
-            <xsl:text>&#xA;</xsl:text>
-          </xsl:matching-substring>
-        </xsl:analyze-string>
-      </xsl:for-each>      
+        <xsl:variable name="markdown" select="string-join(doc(.)//*:div[contains-token(@class,'markdown-body')]/text())"/>
+        <xsl:for-each select="analyze-string($markdown, 'https://hackmd\.io/_uploads/([A-Za-z0-9_-]+\.(png|jpe?g|gif|webp))(?:[^A-Za-z0-9_.\-]|$)', 'i')//*:group[@nr = 1] => distinct-values()">
+          <xsl:text>url = https://hackmd.io/_uploads/{.}&#xA;</xsl:text>
+          <xsl:text>output = src/_fetched/{$filename}/{.}&#xA;</xsl:text>
+          <xsl:text>&#xA;</xsl:text>
+        </xsl:for-each>
+      </xsl:for-each>
     </xsl:result-document>
     
     <xsl:result-document href="hackmd-backup/.commit-message.txt" method="text" encoding="UTF-8">

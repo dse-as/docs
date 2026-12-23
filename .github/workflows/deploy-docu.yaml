@@ -39,8 +39,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: yarn # or npm / pnpm
+          node-version-file: .nvmrc
+          cache: yarn
       # Preparatory step: get framework files to provide them directly from the docu context
       - name: Resolve latest Oxygen Framework release
         id: oxygen
@@ -73,7 +73,8 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Install dependencies
-        run: yarn install # or npm ci / pnpm install / bun install
+        # Fail instead of silently updating yarn.lock (Yarn classic; --immutable is Berry-only).
+        run: yarn install --frozen-lockfile
       - name: Build with VitePress
         env:
           BASE: '/docs/'

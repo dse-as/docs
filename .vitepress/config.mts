@@ -77,7 +77,7 @@ export default defineConfig({
 
   markdown: {
     image: {
-      lazyLoading: true
+      lazyLoad: true
     },
     config(md) {
       // 1. Escape raw HTML instead of rendering it.

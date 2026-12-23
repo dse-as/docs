@@ -48,12 +48,6 @@ jobs:
     - run: tree hackmd-backup
     - run: cat hackmd-backup/_fetched/img-urls.txt
     - run: curl -L -K hackmd-backup/_fetched/img-urls.txt
-    - uses: actions/upload-pages-artifact@v3
-      with:
-        name: output
-        path: ./hackmd-backup
-      env:
-        RUNNER: ${{ toJson(runner) }}
     - name: Set commit message
       id: commit_message_step
       run: |

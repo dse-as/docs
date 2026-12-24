@@ -1,0 +1,45 @@
+# Static security analysis of the GitHub Actions workflows (and dependabot.yml)
+# with zizmor: https://github.com/zizmorcore/zizmor
+#
+# Fails on findings. To accept a finding on purpose, add a comment like
+# `# zizmor: ignore[artipacked]` on the flagged line and explain why.
+name: Workflow security (zizmor)
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/**']
+  pull_request:
+    paths: ['.github/**']
+  # Weekly as well: the online audits (e.g. known-vulnerable actions) can report
+  # new problems without any change here.
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+# A newer run for the same branch or PR makes an older one pointless.
+concurrency:
+  group: zizmor-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  zizmor:
+    name: zizmor
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # check out the repo; online audits only read public data
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The action installs the zizmor version pinned (with hashes) in its own tree,
+      # so a Dependabot bump of this SHA also updates zizmor.
+      - name: Run zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          # Report in the job log and as annotations, and fail the job; no SARIF
+          # upload, so no `security-events: write` permission is needed.
+          advanced-security: false
+          annotations: true

@@ -10,16 +10,26 @@ on:
 
   workflow_dispatch:
 
-permissions:
-  contents: write
+# No token permissions by default; the job below asks for what it needs.
+permissions: {}
+
+# Never run two backups at once: both would try to push to main.
+concurrency:
+  group: hackmd-backup
+  cancel-in-progress: false
 
 jobs:
   run:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # commit and push the fetched pages and images
     steps:
     # Third-party code runs here with a token that can push: actions are pinned to a
     # commit SHA (the comment names the release, so Dependabot can bump them).
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        # git-auto-commit-action pushes with these credentials.
+        persist-credentials: true # zizmor: ignore[artipacked]
     - run: mkdir -p hackmd-backup/_fetched
     - run: curl -L https://hackmd.io/@DSE-AS/Editionsmodell/edit > hackmd-backup/_fetched/editionsmodell.html
     - run: curl -L https://hackmd.io/@DSE-AS/Transkribus_Dokumentation/edit > hackmd-backup/_fetched/transkribus-dokumentation.html

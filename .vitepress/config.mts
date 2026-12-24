@@ -16,11 +16,9 @@ export default defineConfig({
   rewrites: {
     '_fetched/:slug*': ':slug*'
   },
-  outDir: 'docs/.vitepress/dist',
   srcExclude: ['**/README.md'],
   cleanUrls: true,
   ignoreDeadLinks: true,
-  // base: '/docs/',
 
   lastUpdated: true,
 

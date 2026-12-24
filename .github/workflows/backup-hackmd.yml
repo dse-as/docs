@@ -2,11 +2,9 @@ name: Create backup of hackmd notes bypassing the API
 
 on:
   schedule:
-#    - cron: "15 3/4 * * 0-6" # At 3:15, 7:15, 11:15, 15:15, 19:15, 23:15 on every day-of-week.
-      # During "Central European Time" (CET): Offset from UTC: -1
-    - cron: '15 2/4 * 11-12,1-3 0-6'
-    # During "Central European Summer Time" (CEST): Offset from UTC: -2
-    - cron: '15 1/4 * 4-10 0-6'
+    # Every 4 hours in UTC: 2:15, 6:15, 10:15, 14:15, 18:15, 22:15 (3:15, 7:15, …
+    # in Swiss winter time, an hour later in summer time).
+    - cron: '15 2/4 * * *'
 
   workflow_dispatch:
 
@@ -51,15 +49,20 @@ jobs:
         for f in hackmd-backup/_fetched/*.html; do
           pup 'div#doc' < "$f" > "${f%.*}.xhtml" || echo "No div#doc found in $f"
         done
-    - run: cat hackmd-backup/_fetched/interface-model-dseas.html
-    - run: cat hackmd-backup/_fetched/interface-model-dseas.xhtml
+    # Debug output only when the run is re-run with "Enable debug logging".
+    - if: runner.debug == '1'
+      run: cat hackmd-backup/_fetched/interface-model-dseas.html
+    - if: runner.debug == '1'
+      run: cat hackmd-backup/_fetched/interface-model-dseas.xhtml
     - name: process hackmd.io HTML (XSLT)
       # Builds its Docker image from this repo at the pinned commit (Saxon-HE 13.1).
       uses: pdaengeli/use-saxon-he-j@76dd8622d5f1863e5f8667e683c8aaf72eb80037 # 13.1
       with:
         args: -xsl:hackmd-backup/process-hackmd.xsl -it
-    - run: tree hackmd-backup
-    - run: cat hackmd-backup/_fetched/img-urls.txt
+    - if: runner.debug == '1'
+      run: tree hackmd-backup
+    - if: runner.debug == '1'
+      run: cat hackmd-backup/_fetched/img-urls.txt
     # Start each pad's image folder from scratch, so images removed from a pad are
     # deleted here too. Only for pads whose Markdown was regenerated non-empty in
     # this run (the XSLT step fails the job on unreadable input), so a broken fetch

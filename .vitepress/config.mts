@@ -168,6 +168,25 @@ export default defineConfig({
     search: {
       provider: "local",
       options: {
+        miniSearch: {
+          options: {
+            // German-friendly terms, used for the index and for queries. Each word is
+            // indexed lowercased as written, plus variants without diacritics
+            // ("über" → "uber", "é" → "e", "ß" → "ss") and with ae/oe/ue, so
+            // "uber", "ueber" and "über" all find "über", and "strasse" finds "Straße".
+            // Keeping the original form also keeps the result highlighting for
+            // queries typed with umlauts.
+            // Must be self-contained: VitePress emits it as code into the client
+            // bundle (no `new Function`, so the CSP needs no 'unsafe-eval').
+            processTerm: (term: string) => {
+              const lower = term.toLowerCase()
+              const folded = lower.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss')
+              const spelled = lower.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+              return [...new Set([lower, folded, spelled])]
+            }
+          }
+          // searchOptions: VitePress defaults (prefix, fuzzy 0.2, title boost) are fine.
+        },
         translations: {
           button: {
             buttonText: 'Suchen',

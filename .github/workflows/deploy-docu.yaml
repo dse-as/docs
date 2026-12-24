@@ -25,19 +25,21 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Actions are pinned to a commit SHA; the comment names the release (Dependabot
+# updates both).
 jobs:
   # Build job
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # Not needed if lastUpdated is not enabled
       # - uses: pnpm/action-setup@v3 # Uncomment this if you're using pnpm
       # - uses: oven-sh/setup-bun@v1 # Uncomment this if you're using Bun
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: yarn
@@ -53,7 +55,7 @@ jobs:
       # working copy so the later `zip` step does not overwrite the cached file.
       - name: Cache Oxygen Framework download
         id: oxygen-cache
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .oxygen-cache/dseas.zip
           key: oxygen-framework-${{ steps.oxygen.outputs.tag }}
@@ -71,7 +73,7 @@ jobs:
           rm -r src/public/dseas/dse-as-oxygen-framework-*
           cd src/public && zip -r - dseas >dseas.zip
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Install dependencies
         # Fail instead of silently updating yarn.lock (Yarn classic; --immutable is Berry-only).
         run: yarn install --frozen-lockfile
@@ -80,7 +82,7 @@ jobs:
           BASE: '/docs/'
         run: yarn run docs:build # or npm docs:build / pnpm docs:build / bun run docs:build
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: docs/.vitepress/dist
 
@@ -95,4 +97,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
